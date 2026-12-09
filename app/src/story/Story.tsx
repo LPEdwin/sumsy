@@ -23,10 +23,10 @@ function Dialogue({ title, lines, name, continueLabel, saving, onContinue }: Dia
 
   return (
     <section className="panel grid gap-5">
-      <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
+      <h1 className="text-3xl sm:text-4xl">{title}</h1>
       <div className="min-h-32 rounded-2xl border border-line p-4" role="status" aria-atomic="true">
         <p className="mb-1 font-bold text-muted">{line.speaker}</p>
-        <p className="text-xl">{line.text.replaceAll('<NAME>', () => name)}</p>
+        <p className="text-lg font-medium">{line.text.replaceAll('<NAME>', () => name)}</p>
       </div>
       <button
         className="primary-button"
@@ -58,7 +58,7 @@ export function Story(props: Props) {
   if (props.step === 'name') {
     return (
       <form className="panel grid gap-5" onSubmit={submitName}>
-        <h1 className="text-3xl font-bold">Wie heißt du?</h1>
+        <h1 className="text-3xl">Wie heißt du?</h1>
         <label className="grid gap-2 font-semibold" htmlFor="name">
           Dein Vorname oder Spitzname
           <input
@@ -80,7 +80,7 @@ export function Story(props: Props) {
     <section className="panel grid gap-5 text-center sm:px-12">
       <div className="winter-illustration" aria-hidden="true"><span className="snowflake">❄</span></div>
       <div className="grid gap-2">
-        <h1 className="text-4xl font-bold">Willkommen bei Sumsy!</h1>
+        <h1 className="text-4xl">Willkommen bei Sumsy!</h1>
         <p className="mx-auto max-w-[34ch] text-muted">Im Schnee wartet jeden Tag eine neue Station mit fünf Rätseln auf dich.</p>
       </div>
       <button className="primary-button" onClick={props.onContinue}>Los geht’s</button>

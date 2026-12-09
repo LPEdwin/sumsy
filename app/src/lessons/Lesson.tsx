@@ -18,7 +18,7 @@ export function Lesson({ data, questionIndex, saving, onAdvance, onBack }: Props
         <p className="font-semibold text-muted">Aufgabe {questionIndex + 1} von {data.puzzles.length}</p>
       </div>
       <header className="grid gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">{data.title}</h1>
+        <h1 className="text-3xl sm:text-4xl">{data.title}</h1>
         <progress className="h-2 w-full" aria-label="Gelöste Aufgaben" value={questionIndex} max={data.puzzles.length} />
       </header>
       <AnimatePresence mode="wait" initial={false}>

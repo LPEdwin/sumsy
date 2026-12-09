@@ -24,7 +24,7 @@ export function LessonSummary({ previousXp, earnedXp, takeaway, onContinue }: Pr
 
   return (
     <section className="panel grid gap-5 text-center">
-      <h1 className="text-3xl font-bold sm:text-4xl">Station geschafft!</h1>
+      <h1 className="text-3xl sm:text-4xl">Station geschafft!</h1>
       <div className="rounded-2xl bg-snow p-5">
         <p className="text-xl font-bold text-success">+{earnedXp} XP</p>
         <p className="mt-1 text-4xl font-bold tabular-nums" aria-hidden="true">{reducedMotion ? total : visibleXp} XP</p>

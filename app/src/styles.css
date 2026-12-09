@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
   --color-snow: #edf6fd;
   --color-ink: #162e48;
   --color-muted: #48647b;
@@ -24,6 +24,10 @@
   :focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
+  }
+
+  h1 {
+    @apply font-extrabold;
   }
 
   h1:focus {
@@ -49,7 +53,7 @@
   }
 
   .choice {
-    @apply min-h-12 rounded-xl border-2 border-line px-3 py-2 font-semibold enabled:hover:bg-snow;
+    @apply min-h-12 rounded-xl border-2 border-line px-3 py-2 font-bold enabled:hover:bg-snow;
   }
 
   .choice[aria-pressed='true'] {

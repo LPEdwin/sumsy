@@ -15,7 +15,7 @@ export function WorldMap({ lessons, profile, today, onOpen }: Props) {
     <div className="grid gap-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold sm:text-4xl">Dein Winterpfad</h1>
+          <h1 className="text-3xl sm:text-4xl">Dein Winterpfad</h1>
           <p className="mt-2 text-muted">Hallo, {profile.name}! Pro Station warten fünf Rätsel auf dich.</p>
         </div>
         <p className="rounded-full bg-white px-4 py-2 font-bold text-accent">{totalXp(profile)} XP</p>
