@@ -17,20 +17,25 @@ const profileKey = 'sumsy.profile'
 export const newProfile: Profile = { version: 1, name: null, completed: {}, progress: null }
 
 export async function loadProfile(): Promise<Profile> {
-  if (import.meta.env.DEV) {
-    const url = new URL(window.location.href)
-    if (url.searchParams.get('reset') === '1') {
-      await Preferences.remove({ key: profileKey })
-      url.searchParams.delete('reset')
-      window.history.replaceState(window.history.state, '', url)
-    }
-  }
+  const url = new URL(window.location.href)
+  const reset = url.searchParams.get('reset')
+  const resetProfile = import.meta.env.DEV && reset === 'profile'
+  if (resetProfile) await Preferences.remove({ key: profileKey })
 
   const { value } = await Preferences.get({ key: profileKey })
-  if (!value) return newProfile
-
-  const profile: Profile = JSON.parse(value)
+  let profile: Profile = value ? JSON.parse(value) : newProfile
   if (profile?.version !== 1) throw new Error('Unsupported profile version')
+
+  if (reset === '1' && profile.name !== null) {
+    profile = { ...profile, name: null }
+    await saveProfile(profile)
+  }
+
+  if (reset === '1' || resetProfile) {
+    url.searchParams.delete('reset')
+    window.history.replaceState(window.history.state, '', url)
+  }
+
   return profile
 }
 

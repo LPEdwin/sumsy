@@ -11,7 +11,7 @@ export default defineConfig({
       name: 'sumsy-reset-on-open',
       apply: 'serve',
       configResolved(config) {
-        if (config.mode === 'reset') config.server.open = '/?reset=1'
+        if (config.mode === 'reset') config.server.open = '/?reset=profile'
       },
     },
   ],
