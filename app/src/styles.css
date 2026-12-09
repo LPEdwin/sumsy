@@ -52,6 +52,8 @@
 
   .primary-button {
     @apply min-h-12 rounded-xl bg-accent px-5 py-3 font-bold text-white enabled:hover:bg-accent-dark disabled:opacity-55;
+    @apply enabled:active:bg-accent-dark enabled:active:inset-ring-2 enabled:active:inset-ring-white/30;
+    @apply motion-safe:transition motion-safe:duration-100 motion-safe:enabled:active:translate-y-0.5;
   }
 
   .text-button {

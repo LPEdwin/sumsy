@@ -139,13 +139,14 @@ export function App() {
   }
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-[720px] px-4 py-5 sm:px-8 sm:py-9">
-      <div className="mb-6 text-2xl font-black tracking-tight text-accent">Sumsy</div>
+    <main className="mx-auto flex min-h-dvh w-full max-w-[720px] flex-col px-4 py-5 sm:px-8 sm:py-9">
+      {view.kind !== 'welcome' && <div className="mb-6 text-2xl font-black tracking-tight text-accent">Sumsy</div>}
       {error && <p className="mb-4 rounded-xl bg-white p-3 font-semibold text-error" role="alert">{error}</p>}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={profile ? view.kind : 'loading'}
           ref={viewContainer}
+          className={profile && view.kind === 'welcome' ? 'grid grow items-center' : undefined}
           initial={{ opacity: 0 }}
           animate="visible"
           variants={{ visible: { opacity: 1 } }}

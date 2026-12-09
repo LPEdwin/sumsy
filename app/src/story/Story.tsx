@@ -77,13 +77,13 @@ export function Story(props: Props) {
   }
 
   return (
-    <section className="panel grid gap-5 text-center sm:px-12">
+    <section className="panel mx-auto grid w-full max-w-xl justify-items-center gap-8 py-9 text-center sm:px-12 sm:py-12">
       <div className="winter-illustration" aria-hidden="true"><span className="snowflake">❄</span></div>
       <div className="grid gap-2">
-        <h1 className="text-4xl">Willkommen bei Sumsy!</h1>
-        <p className="mx-auto max-w-[34ch] text-muted">Im Schnee wartet jeden Tag eine neue Station mit fünf Rätseln auf dich.</p>
+        <h1 className="text-6xl leading-none font-black tracking-tight text-accent sm:text-7xl">Sumsy</h1>
+        <p className="text-lg font-bold text-muted sm:text-xl" lang="en">Gretas Christmas Edition</p>
       </div>
-      <button className="primary-button" onClick={props.onContinue}>Los geht’s</button>
+      <button className="primary-button w-full max-w-xs" lang="en" onClick={props.onContinue}>Tap to start</button>
     </section>
   )
 }
