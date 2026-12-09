@@ -10,20 +10,22 @@ import { Story } from '../story/Story'
 import { canOpenLesson, loadProfile, localDate, saveProfile, totalXp, type Profile } from './profile'
 
 type View =
-  | { kind: 'welcome' | 'name' | 'map' }
-  | { kind: 'intro-story' | 'bridge' | 'post-puzzle'; name: string }
+  | { kind: 'welcome' | 'intro-story' | 'bridge' | 'post-puzzle' | 'map' }
   | { kind: 'lesson'; data: LessonData }
   | { kind: 'summary'; data: LessonData; previousXp: number }
 
 export function App() {
   const [profile, setProfile] = useState<Profile>()
   const [view, setView] = useState<View>({ kind: 'welcome' })
+  const [playerName, setPlayerName] = useState('')
   const [today, setToday] = useState(localDate)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const saveInProgress = useRef(false)
   const viewContainer = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
+  const isDialogue = view.kind === 'intro-story' || view.kind === 'post-puzzle'
+  const contentWidth = view.kind === 'bridge' ? 'max-w-[1080px]' : 'max-w-[720px]'
 
   useEffect(() => {
     let active = true
@@ -93,33 +95,32 @@ export function App() {
   }
 
   function renderView() {
-    if (!profile) return error ? null : <p role="status">Sumsy lädt …</p>
+    if (!profile) return error ? null : <p role="status">Lädt …</p>
 
     switch (view.kind) {
       case 'welcome':
-        return <Story step="welcome" onContinue={() => setView({ kind: 'name' })} />
-      case 'name':
-        return <Story step="name" onContinue={(name) => setView({ kind: 'intro-story', name })} />
+        return <Story step="welcome" onContinue={() => setView({ kind: 'intro-story' })} />
       case 'intro-story':
         return <Story
           step="dialogue"
           title="Eine Stimme im Schnee"
           lines={introDialogue}
-          name={view.name}
+          name={playerName}
           continueLabel="Zur Brücke"
-          onContinue={() => setView({ kind: 'bridge', name: view.name })}
+          onName={setPlayerName}
+          onContinue={() => setView({ kind: 'bridge' })}
         />
       case 'bridge':
-        return <BridgePuzzle onSolved={() => setView({ kind: 'post-puzzle', name: view.name })} />
+        return <BridgePuzzle onSolved={() => setView({ kind: 'post-puzzle' })} />
       case 'post-puzzle':
         return <Story
           step="dialogue"
           title="Auf der anderen Seite"
           lines={postPuzzleDialogue}
-          name={view.name}
+          name={playerName}
           continueLabel="Zur Karte"
           saving={saving}
-          onContinue={() => void save({ ...profile, name: view.name }, { kind: 'map' })}
+          onContinue={() => void save({ ...profile, name: playerName }, { kind: 'map' })}
         />
       case 'map':
         return <WorldMap lessons={lessons} profile={profile} today={today} onOpen={openLesson} />
@@ -139,14 +140,12 @@ export function App() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[720px] flex-col px-4 py-5 sm:px-8 sm:py-9">
-      {view.kind !== 'welcome' && <div className="mb-6 text-2xl font-black tracking-tight text-accent">Sumsy</div>}
-      {error && <p className="mb-4 rounded-xl bg-white p-3 font-semibold text-error" role="alert">{error}</p>}
+    <main className="min-h-dvh bg-black">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={profile ? view.kind : 'loading'}
           ref={viewContainer}
-          className={profile && view.kind === 'welcome' ? 'grid grow items-center' : undefined}
+          className={isDialogue ? 'bg-black text-white' : 'bg-snow'}
           initial={{ opacity: 0 }}
           animate="visible"
           variants={{ visible: { opacity: 1 } }}
@@ -155,11 +154,14 @@ export function App() {
           onAnimationComplete={(animation) => {
             if (animation !== 'visible') return
             const heading = viewContainer.current?.querySelector('h1')
-            heading?.setAttribute('tabindex', '-1')
-            heading?.focus()
+            if (heading) heading.tabIndex = -1
+            heading?.focus({ preventScroll: true })
           }}
         >
-          {renderView()}
+          <div className={`mx-auto flex min-h-dvh w-full flex-col ${isDialogue ? '' : `${contentWidth} px-4 py-5 sm:px-8 sm:py-9`}`}>
+            {error && <p className="mb-4 rounded-xl bg-white p-3 font-semibold text-error" role="alert">{error}</p>}
+            {renderView()}
+          </div>
         </motion.div>
       </AnimatePresence>
     </main>

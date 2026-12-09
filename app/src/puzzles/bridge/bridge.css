@@ -1,15 +1,26 @@
-.bridge-scene {
+.bridge-puzzle {
   --bridge-stroke: var(--color-ink);
+  --bridge-plank-height: clamp(2.75rem, min(8vw, 8dvh), 5rem);
+  --bridge-support-height: clamp(1.25rem, min(3vw, 3dvh), 2.5rem);
+  --bridge-melon-width: clamp(3.4rem, min(13vw, 14dvh), 9rem);
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(min-content, 1fr) minmax(min-content, 1fr) auto auto;
+  gap: clamp(0.75rem, 2dvh, 1.5rem);
+}
+
+.bridge-scene {
+  align-self: center;
   display: grid;
   grid-template-columns: minmax(2.25rem, 1fr) minmax(0, 5fr) minmax(3.5rem, 1.15fr);
   align-items: end;
   gap: 0.25rem;
-  padding-block: 4.75rem 1.25rem;
+  padding-block: calc(var(--bridge-melon-width) * 0.81 + 0.25rem) var(--bridge-support-height);
 }
 
 .bridge-bank {
   position: relative;
-  height: 2.75rem;
+  height: var(--bridge-plank-height);
   border: 2px solid var(--bridge-stroke);
   border-radius: 0.25rem;
 }
@@ -19,7 +30,7 @@
   top: 100%;
   left: 50%;
   width: 35%;
-  height: 1.25rem;
+  height: var(--bridge-support-height);
   border: 2px solid var(--bridge-stroke);
   border-top: 0;
   content: '';
@@ -30,7 +41,7 @@
   position: absolute;
   right: 0;
   bottom: calc(100% + 0.2rem);
-  width: clamp(3.4rem, 13vw, 5.75rem);
+  width: var(--bridge-melon-width);
   aspect-ratio: 239 / 193;
   background: url('../../../../puzzles/puzzle001.jpg') 90.32% 21.91% / 454.4% auto no-repeat;
   clip-path: polygon(0% 98%, 2% 83%, 8% 62%, 17% 42%, 32% 18%, 44% 4%, 56% 0, 68% 7%, 80% 25%, 90% 50%, 97% 74%, 100% 98%, 84% 98%, 62% 100%, 38% 100%, 16% 98%);
@@ -39,7 +50,7 @@
 .bridge-gap {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: 2.75rem;
+  grid-template-rows: var(--bridge-plank-height);
   gap: 0.2rem;
 }
 
@@ -51,30 +62,32 @@
 
 .bridge-slot:enabled:hover,
 .bridge-slot:focus-visible {
-  background: var(--color-snow);
+  background: white;
 }
 
 .bridge-tray {
   display: grid;
+  align-self: center;
   justify-items: center;
-  gap: 0.5rem;
-  width: min(100%, 23rem);
+  gap: clamp(0.5rem, 1.5dvh, 1rem);
+  width: min(100%, clamp(23rem, 76%, 46rem));
   margin-inline: auto;
 }
 
 .bridge-tray-row {
-  min-height: 2.75rem;
+  min-height: var(--bridge-plank-height);
 }
 
 .bridge-plank {
   position: relative;
   display: grid;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: var(--bridge-plank-height);
   place-items: center;
   border: 2px solid currentColor;
   border-radius: 0.25rem;
   background: white;
+  font-size: clamp(1rem, min(3vw, 4dvh), 2rem);
   font-weight: 700;
 }
 

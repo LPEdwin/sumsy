@@ -68,14 +68,6 @@
     @apply border-accent bg-snow text-accent-dark;
   }
 
-  .winter-illustration {
-    @apply mx-auto flex aspect-[2/1] w-full max-w-[25rem] items-center justify-center rounded-2xl bg-snow;
-  }
-
-  .snowflake {
-    @apply text-5xl text-accent;
-  }
-
   .station {
     @apply flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border border-line bg-white p-3 text-left sm:p-4;
   }

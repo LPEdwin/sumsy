@@ -53,7 +53,7 @@ export function BridgePuzzle({ onSolved }: { onSolved: () => void }) {
   }
 
   return (
-    <section className="panel grid gap-4" aria-labelledby="bridge-title">
+    <section className="bridge-puzzle" aria-labelledby="bridge-title">
       <header className="grid gap-2">
         <h1 id="bridge-title" className="text-3xl sm:text-4xl">Die kaputte Brücke</h1>
         <p>Zieh die passenden Bretter in die Lücke.</p>

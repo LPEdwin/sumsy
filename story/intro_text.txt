@@ -2,6 +2,8 @@
 
 ???: „Oh, endlich hat jemand hierhergefunden!“
 
+???: [name] „Wie heißt du?“
+
 ???: „Moment mal … <NAME>?! Wie wunderbar! Du bist es!“
 
 ???: „Hier drüben herrscht das reinste Durcheinander!“
