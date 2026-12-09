@@ -14,7 +14,13 @@
 
 @layer base {
   body {
-    @apply bg-snow font-sans text-ink;
+    @apply select-none bg-snow font-sans text-ink;
+  }
+
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable='false']) {
+    @apply select-text;
   }
 
   button:enabled {
