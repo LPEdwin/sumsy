@@ -1,0 +1,6 @@
+- Hello Screen
+- Ask for name
+- Some introduction sentences
+- Puzzle
+- Open Map
+- Explain mechanics

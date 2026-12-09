@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --color-snow: #edf6fd;
+  --color-ink: #162e48;
+  --color-muted: #48647b;
+  --color-line: #b7d0e3;
+  --color-accent: #1b597d;
+  --color-accent-dark: #15435e;
+  --color-success: #19634f;
+  --color-error: #a23d39;
+}
+
+@layer base {
+  body {
+    @apply bg-snow font-sans text-ink;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1:focus {
+    outline: none;
+  }
+
+  progress {
+    accent-color: var(--color-accent);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-line bg-white p-5 sm:p-8;
+  }
+
+  .primary-button {
+    @apply min-h-12 rounded-xl bg-accent px-5 py-3 font-bold text-white enabled:hover:bg-accent-dark disabled:opacity-55;
+  }
+
+  .text-button {
+    @apply min-h-11 rounded-lg px-1 font-semibold text-accent enabled:hover:underline disabled:opacity-55;
+  }
+
+  .choice {
+    @apply min-h-12 rounded-xl border-2 border-line px-3 py-2 font-semibold enabled:hover:bg-snow;
+  }
+
+  .choice[aria-pressed='true'] {
+    @apply border-accent bg-snow text-accent-dark;
+  }
+
+  .winter-illustration {
+    @apply mx-auto flex aspect-[2/1] w-full max-w-[25rem] items-center justify-center rounded-2xl bg-snow;
+  }
+
+  .snowflake {
+    @apply text-5xl text-accent;
+  }
+
+  .station {
+    @apply flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border border-line bg-white p-3 text-left sm:p-4;
+  }
+
+  .station:enabled {
+    @apply border-accent enabled:hover:bg-sky-50;
+  }
+
+  .station:disabled {
+    @apply bg-snow;
+  }
+
+  .clock-face {
+    @apply relative mx-auto size-36 rounded-full border-4 border-accent bg-snow font-bold;
+  }
+
+  .clock-hand {
+    @apply absolute bottom-1/2 left-1/2 origin-bottom -translate-x-1/2 rounded-full;
+  }
+}

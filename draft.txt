@@ -1,0 +1,33 @@
+- App ist in Deutsch.
+- 2 Wochen planen
+- Karte mit einer Station pro Tag
+- 5 Fragen pro Tag
+- 5. Frage Professor Layton Puzzle
+- Beim dritten Fehler muss man in die Comeback-Runde
+- Experience Level mit gutem Feeback, d.h. Sounds, Animations, multiple Stages damit es engaging wird.
+- Man sammelt Kristalle, vielleicht was cooleres sich ausdenken
+- Mit Kristallen kann man sich Visions kaufen.
+	- Besseren Begriff als Vision ausdenken.	
+- Visions sind lustige Figuren, die du einsetzen kannst, um dir bei schwierigen Aufgaben zu helfen.
+	- Mr. Binomi fällt mir als erstes ein. Das könnten alles witzige Versionen von echten Mathematikern sein.
+	- Oder auch einfach KPop-Demon-Hunters.
+- Boosts oder abilities kaufen.	
+
+- Daily Reminder, dass man spielen muss
+	- Prüfen, ob das möglich ist bei einer PWA (installierte Webapp)
+
+- Der Aufwand besteht vermutlich darin das ganze zu gestalten. 
+- Sound, Grafik, Text, Animationen und Übergänge von einem View zum anderen dürfte schon aufwendiger sein.
+
+- Idee wir fotografieren ihre Plüschtiere und übergeben die Bilder AI, um einen einheitlichen sauberen Look zu erhalten.
+- Vielleicht 3D-Modelle darauas machenn, um sie "besser" animieren zu können.
+
+- Schulseiten aus ihrem Mathebuch habe ich schon kopiert.
+- Fragen kann man von Professeor Layton und Duolingo kopieren.
+	- Slider auf die richtige Zahl schieben.
+	- Aufgaben zur analogen Uhr: Einstellen oder ablesen.
+	- Aufgabe zur ihrer Vergesslichkeit. Sie muss sich was merken an einem Tag und am nächsten eingeben.
+
+- Sich mit Kinderpsychologie, Gamikfikation, Sucht und motivierendes Lernen beschäftigen.
+
+- Winterliches Theme.

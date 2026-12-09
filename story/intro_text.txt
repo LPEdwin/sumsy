@@ -1,0 +1,19 @@
+???: „Hilfe! Kann mich jemand hören?“
+
+???: „Oh, endlich hat jemand hierhergefunden!“
+
+???: „Moment mal … <NAME>?! Wie wunderbar! Du bist es!“
+
+???: „Hier drüben herrscht das reinste Durcheinander!“
+
+???: „Das große Weihnachtschaos hat uns alle ganz kirre gemacht!“
+
+???: „Sogar unsere schlaue Eule hat vergessen, wie man zählt!“
+
+???: „Und jetzt sitzen meine Freunde alle in der Patsche!“
+
+???: „Wir könnten einen schlauen Kopf wie dich wirklich gut gebrauchen!“
+
+???: „Aber zuerst musst du irgendwie über diese Brücke kommen …“
+
+???: „Fällt dir etwas ein, <NAME>?“
