@@ -68,18 +68,6 @@
     @apply border-accent bg-snow text-accent-dark;
   }
 
-  .station {
-    @apply flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border border-line bg-white p-3 text-left sm:p-4;
-  }
-
-  .station:enabled {
-    @apply border-accent enabled:hover:bg-sky-50;
-  }
-
-  .station:disabled {
-    @apply bg-snow;
-  }
-
   .clock-face {
     @apply relative mx-auto size-36 rounded-full border-4 border-accent bg-snow font-bold;
   }

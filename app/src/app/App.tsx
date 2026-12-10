@@ -25,6 +25,7 @@ export function App() {
   const viewContainer = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const isDialogue = view.kind === 'intro-story' || view.kind === 'post-puzzle'
+  const isFullWidth = isDialogue || view.kind === 'map'
   const contentWidth = view.kind === 'bridge' ? 'max-w-[1080px]' : 'max-w-[720px]'
 
   useEffect(() => {
@@ -158,7 +159,7 @@ export function App() {
             heading?.focus({ preventScroll: true })
           }}
         >
-          <div className={`mx-auto flex min-h-dvh w-full flex-col ${isDialogue ? '' : `${contentWidth} px-4 py-5 sm:px-8 sm:py-9`}`}>
+          <div className={`mx-auto flex min-h-dvh w-full flex-col ${isFullWidth ? '' : `${contentWidth} px-4 py-5 sm:px-8 sm:py-9`}`}>
             {error && <p className="mb-4 rounded-xl bg-white p-3 font-semibold text-error" role="alert">{error}</p>}
             {renderView()}
           </div>
