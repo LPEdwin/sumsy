@@ -1,20 +1,22 @@
 import { Preferences } from '@capacitor/preferences'
 
+const profileVersion = 2
+const profileKey = `sumsy.profile.v${profileVersion}`
+
 export type LessonCompletion = {
   date: string
   xp: number
 }
 
 export type Profile = {
-  version: 1
+  version: typeof profileVersion
   name: string | null
+  crystals: number
   completed: Partial<Record<number, LessonCompletion>>
   progress: { day: number; questionIndex: number } | null
 }
 
-const profileKey = 'sumsy.profile'
-
-export const newProfile: Profile = { version: 1, name: null, completed: {}, progress: null }
+export const newProfile: Profile = { version: profileVersion, name: null, crystals: 0, completed: {}, progress: null }
 
 export async function loadProfile(): Promise<Profile> {
   const url = new URL(window.location.href)
@@ -24,7 +26,7 @@ export async function loadProfile(): Promise<Profile> {
 
   const { value } = await Preferences.get({ key: profileKey })
   let profile: Profile = value ? JSON.parse(value) : newProfile
-  if (profile?.version !== 1) throw new Error('Unsupported profile version')
+  if (profile?.version !== profileVersion) throw new Error('Unsupported profile version')
 
   if (reset === '1' && profile.name !== null) {
     profile = { ...profile, name: null }

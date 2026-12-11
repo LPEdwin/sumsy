@@ -8,7 +8,9 @@ type Props = {
   lessons: LessonData[]
   profile: Profile
   today: string
+  initialWeek?: MapWeek
   onOpen: (lesson: LessonData) => void
+  onOpenStats: (week: MapWeek) => void
 }
 
 export type Station = {
@@ -17,31 +19,31 @@ export type Station = {
   status: 'Gesperrt' | 'Geschafft' | 'Fortsetzen' | 'Spielen'
 }
 
-type Week = 1 | 2
+export type MapWeek = 1 | 2
 
 type Swipe = {
   id: number
   x: number
   y: number
   height: number
-  startWeek: Week
+  startWeek: MapWeek
   startOffset: number | null
 }
 
 const daysPerWeek = 7
 const stationCount = daysPerWeek * 2
 
-function offsetForWeek(week: Week) {
+function offsetForWeek(week: MapWeek) {
   return week === 1 ? 0 : -100
 }
 
-export function WorldMap({ lessons, profile, today, onOpen }: Props) {
-  const [week, setWeek] = useState<Week>(1)
+export function WorldMap({ lessons, profile, today, initialWeek = 1, onOpen, onOpenStats }: Props) {
+  const [week, setWeek] = useState(initialWeek)
   const map = useRef<HTMLDivElement>(null)
   const swipe = useRef<Swipe | null>(null)
-  const settlingTo = useRef<Week | null>(null)
+  const settlingTo = useRef<MapWeek | null>(null)
   const suppressClick = useRef(false)
-  const pageOffset = useMotionValue(0)
+  const pageOffset = useMotionValue(offsetForWeek(initialWeek))
   const trackY = useTransform(pageOffset, (offset) => `${offset}%`)
   const firstWeekShade = useTransform(pageOffset, [-100, 0], [0.18, 0])
   const secondWeekShade = useTransform(pageOffset, [-100, 0], [0, 0.18])
@@ -61,7 +63,7 @@ export function WorldMap({ lessons, profile, today, onOpen }: Props) {
 
   useEffect(() => () => pageOffset.stop(), [pageOffset])
 
-  function settle(nextWeek: Week, fromSwipe = false) {
+  function settle(nextWeek: MapWeek, fromSwipe = false) {
     swipe.current = null
     if (settlingTo.current === nextWeek) return
 
@@ -196,6 +198,11 @@ export function WorldMap({ lessons, profile, today, onOpen }: Props) {
         <WeekMap week={2} active={week === 2} shade={secondWeekShade} stations={stations.slice(daysPerWeek)} onOpen={onOpen} />
         <motion.div className="world-map__edge-shadow" style={{ opacity: edgeShadow }} aria-hidden="true" />
       </motion.div>
+      <button type="button" className="world-map__stats" aria-label="Statistik" title="Statistik" onClick={() => onOpenStats(week)}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 20h16M7 16v-4m5 4V8m5 8V4" />
+        </svg>
+      </button>
     </div>
   )
 }

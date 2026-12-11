@@ -3,14 +3,17 @@ import { useEffect, useRef, useState } from 'react'
 import { Lesson } from '../lessons/Lesson'
 import { lessons, type LessonData } from '../lessons/lessons'
 import { LessonSummary } from '../lessons/LessonSummary'
-import { WorldMap } from '../map/WorldMap'
+import { WorldMap, type MapWeek } from '../map/WorldMap'
 import { BridgePuzzle } from '../puzzles/bridge/BridgePuzzle'
 import { introDialogue, postPuzzleDialogue } from '../story/dialogue'
 import { Story } from '../story/Story'
+import { PlayerStats } from './PlayerStats'
 import { canOpenLesson, loadProfile, localDate, saveProfile, totalXp, type Profile } from './profile'
 
 type View =
-  | { kind: 'welcome' | 'intro-story' | 'bridge' | 'post-puzzle' | 'map' }
+  | { kind: 'welcome' | 'intro-story' | 'bridge' | 'post-puzzle' }
+  | { kind: 'map'; week?: MapWeek }
+  | { kind: 'stats'; mapWeek: MapWeek }
   | { kind: 'lesson'; data: LessonData }
   | { kind: 'summary'; data: LessonData; previousXp: number }
 
@@ -68,10 +71,10 @@ export function App() {
     }
   }
 
-  function openMap() {
+  function openMap(week: MapWeek = 1) {
     setToday(localDate())
     setError('')
-    setView({ kind: 'map' })
+    setView({ kind: 'map', week })
   }
 
   function openLesson(data: LessonData) {
@@ -124,19 +127,28 @@ export function App() {
           onContinue={() => void save({ ...profile, name: playerName }, { kind: 'map' })}
         />
       case 'map':
-        return <WorldMap lessons={lessons} profile={profile} today={today} onOpen={openLesson} />
+        return <WorldMap
+          lessons={lessons}
+          profile={profile}
+          today={today}
+          initialWeek={view.week}
+          onOpen={openLesson}
+          onOpenStats={(mapWeek) => setView({ kind: 'stats', mapWeek })}
+        />
+      case 'stats':
+        return <PlayerStats profile={profile} onBack={() => openMap(view.mapWeek)} />
       case 'lesson': {
         const questionIndex = profile.progress?.day === view.data.day ? profile.progress.questionIndex : 0
         return <Lesson
           data={view.data}
           questionIndex={questionIndex}
           saving={saving}
-          onBack={openMap}
+          onBack={() => openMap()}
           onAdvance={() => advanceLesson(view.data, questionIndex)}
         />
       }
       case 'summary':
-        return <LessonSummary previousXp={view.previousXp} earnedXp={view.data.xp} takeaway={view.data.takeaway} onContinue={openMap} />
+        return <LessonSummary previousXp={view.previousXp} earnedXp={view.data.xp} takeaway={view.data.takeaway} onContinue={() => openMap()} />
     }
   }
 
@@ -154,7 +166,7 @@ export function App() {
           transition={{ duration: reducedMotion ? 0 : 0.18 }}
           onAnimationComplete={(animation) => {
             if (animation !== 'visible') return
-            const heading = viewContainer.current?.querySelector('h1')
+            const heading = viewContainer.current?.querySelector<HTMLHeadingElement>('h1:not([inert] *)')
             if (heading) heading.tabIndex = -1
             heading?.focus({ preventScroll: true })
           }}
